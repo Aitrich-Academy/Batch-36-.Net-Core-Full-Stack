@@ -1,0 +1,51 @@
+label {
+  font-weight: bold;
+  display: block;
+  margin-top: 12px;
+}
+
+input, select {
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+input, select {
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+input.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched {
+  border: 1px solid red;
+}
+
+div {
+  color: red;
+  font-size: 13px;
+  margin-top: 3px;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 50px;
+  background: #4CAF50;
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 4px;
+}
+
+button:hover {
+  background: #45A049;
+}
+
+#accept {
+  margin-top: -20px;
+  margin-left: 30px;
+}

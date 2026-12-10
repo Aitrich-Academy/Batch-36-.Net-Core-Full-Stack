@@ -1,0 +1,20 @@
+<form [formGroup]="studentForm" (ngSubmit)="register()">
+    <label for="name">Name</label>
+    <input type="text" id="name" formControlName="name" required/>
+    <div *ngIf="studentForm.get('name')?.invalid && studentForm.get('name')?.touched">Name is required.</div><br>
+    
+    <label for="email">Email</label>
+    <input type="email" id="email" formControlName="email" required/>
+    <div *ngIf="studentForm.get('email')?.invalid && studentForm.get('email')?.touched">Enter a valid email.</div><br>
+
+    <label for="email">Phone</label>
+    <input type="tel" id="phone" formControlName="phone" required/>
+    <div *ngIf="studentForm.get('phone')?.invalid && studentForm.get('phone')?.touched">Phone number is required.</div><br>
+
+    <label for="name">Address</label>
+    <input type="text" id="address" formControlName="address" required/>
+    <div *ngIf="studentForm.get('address')?.invalid && studentForm.get('address')?.touched">Address is required.</div><br>
+
+    <button type="submit" [disabled]="studentForm.invalid">Register</button>
+
+</form>

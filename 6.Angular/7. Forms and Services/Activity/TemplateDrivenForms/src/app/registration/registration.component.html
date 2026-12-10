@@ -1,0 +1,46 @@
+<form #regForm="ngForm" (ngSubmit)="onSubmit(regForm)">
+    <label for="fullName">Full Name</label>
+    <input type="text" name="fullName" id="fullName" ngModel required minlength="3" pattern="[a-zA-Z ]*" #fullName="ngModel"><br>
+    <div *ngIf="fullName.touched && fullName.errors?.['required']">Full Name is required</div>
+    <div *ngIf="fullName.touched && fullName.errors?.['minlength']">Full Name must be at least 3 characters</div>
+    <div *ngIf="fullName.touched && fullName.errors?.['pattern']">Full Name can contain only letters</div>
+
+    <label for="email">Email</label>
+    <input type="email" name="email" id="email" ngModel required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" #email="ngModel">    <div *ngIf="email.touched && email.errors?.['required']">Email is required</div>
+    <div *ngIf="email.touched && email.errors?.['pattern']">Enter a valid email (example@domain.com)</div>
+
+    <label for="password">Password</label>
+    <input type="password" name="password" id="password" ngModel required minlength="6" #password="ngModel"><br>
+    <div *ngIf="password.touched && password.errors?.['required']">Password is required</div>
+    <div *ngIf="password.touched && password.errors?.['minlength']">Password must be at least 6 characters</div>
+
+    <label for="confirmPassword">Confirm Password</label>
+    <input type="password" name="confirmPassword" id="confirmPassword" ngModel required #confirmPassword="ngModel"><br>
+    <div *ngIf="confirmPassword.touched && confirmPassword.value && confirmPassword.value !== password.value">Passwords must match</div>
+
+    <label for="gender">Gender</label><br>
+    <input type="radio" name="gender" value="Male" ngModel required>Male<br>
+    <input type="radio" name="gender" value="Female" ngModel required>Female<br>
+    <input type="radio" name="gender" value="Other" ngModel required>Other<br>
+    <div *ngIf="regForm.submitted && !regForm.value.gender">Please select a gender</div>
+
+    <label for="dob">Date of Birth</label>
+    <input type="date" name="dob" id="dob" ngModel required [max]="today" #dob="ngModel"><br>
+    <div *ngIf="dob.invalid && dob.touched">Please select a valid date</div>
+
+    <label for="country">Country</label>
+    <select name="country" id="country" ngModel required #country="ngModel">
+        <option value="">-- Select Country --</option>
+        <option value="India">India</option>
+        <option value="USA">USA</option>
+        <option value="UK">UK</option>
+    </select><br>
+    <div *ngIf="country.invalid && country.touched">Please select a country</div>
+
+    <input type="checkbox" name="terms" id="terms" ngModel required #terms="ngModel">
+    <label id="accept">Accept Terms & Conditions</label>
+    <div *ngIf="terms.invalid && (terms.touched || regForm.submitted)">You must accept the terms</div> 
+
+    <button type="submit" [disabled]="regForm.invalid">Submit</button>
+</form>
+

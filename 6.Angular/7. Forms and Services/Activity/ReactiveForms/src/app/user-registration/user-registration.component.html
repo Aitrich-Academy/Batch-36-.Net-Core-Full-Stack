@@ -1,0 +1,24 @@
+<form [formGroup]="regForm" (ngSubmit)="onSubmit()">
+    <label>Username:</label>
+    <input type="text" formControlName="username"/><br>
+    <div *ngIf="username?.touched && username?.errors">
+        <div *ngIf="username?.errors['required']">Username is required</div>
+        <div *ngIf="username?.errors['minlength']">Minimum 3 characters required</div>
+    </div>
+
+    <label>Email:</label>
+    <input type="email" formControlName="email"/><br>
+    <div *ngIf="email?.touched && email?.errors">
+        <div *ngIf="email?.errors['required']">Email is required</div>
+        <div *ngIf="email?.errors['email']">Enter a valid email</div>
+    </div>
+
+    <label>Password:</label>
+    <input type="password" formControlName="password"/><br>
+    <div *ngIf="password?.touched && password?.errors">
+        <div *ngIf="password?.errors['required']">Password is required</div>
+        <div *ngIf="password?.errors['minlength']">Minimum 6 characters required</div>
+    </div>
+
+    <button type="submit" [disabled]="regForm.invalid">Register</button>
+</form>
